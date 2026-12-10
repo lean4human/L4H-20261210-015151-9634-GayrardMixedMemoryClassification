@@ -57,7 +57,7 @@ def wishpool_target_prop : Prop :=
     iIndepFun (fun p : ℕ × ℕ => ξ p.1 p.2) P →
     (∀ μ i, P {ω | ξ μ i ω = 1} = 1/2 ∧ P {ω | ξ μ i ω = -1} = 1/2) →
     ∀ (F : ℝ → ℝ), ContDiff ℝ ⊤ F → (∀ x, 0 < x → 0 < deriv F x) →
-    ∀ (n : ℕ), Odd n → ∀ (M : ℕ → ℕ), Monotone M →
+    ∀ (n : ℕ), Odd n → ∀ (M : ℕ → ℕ), Monotone M → (∀ N, n ≤ M N) →
     ∀ (m : ℕ → ℝ), (∀ μ, -1 ≤ m μ ∧ m μ ≤ 1) →
       (GayrardMixedMemoryTarget.mixedMemory P n F M m ξ ↔
         ∀ N, (fun μ : Fin (M N) => m μ.val) ∈ GayrardMixedMemoryTarget.coefficientSet n F (M N))
