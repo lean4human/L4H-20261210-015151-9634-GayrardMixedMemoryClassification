@@ -14,12 +14,12 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "Let $(\\Omega,\\mathcal F,P)$ be a probability space with a doubly indexed, jointly independent family of fair signs $(\\xi_i^\\mu)_{i,\\mu\\ge1}$, and let $F\\colon\\mathbb R\\to\\mathbb R$ be smooth with $F'(x)>0$ for $x>0$. Fix a positive odd integer $n$ independently of the neuron count $N$, and let the number of patterns $M(N)$ be nondecreasing in $N$. Take a deterministic sequence of mixture coefficients $m=(m_\\mu)_{\\mu\\ge1}$ in $[-1,1]$, restricted to the first $M(N)$ coordinates at size $N$.\n\nDefine the configuration by\n$$\n\\xi_i^{(N)}(m)=\\operatorname{sign}\\!\\left(\\sum_{\\mu=1}^{M(N)}\\xi_i^\\mu F'(m_\\mu)\\mathbf 1_{\\{m_\\mu\\ne0\\}}\\right),\\qquad 1\\le i\\le N.\n$$\nGayrard conjectures that, for all such choices, $\\xi^{(N)}(m)$ is an $n$-mixed memory of type $F$ in the sense of Definition 1.1 if and only if its coefficient vector belongs to the composition-based set $\\mathcal M_{n,F}$ at every size $N$. Does this equivalence hold?",
+          "statement": "Let $(\\Omega,\\mathcal F,P)$ be a probability space with a doubly indexed, jointly independent family of fair signs $(\\xi_i^\\mu)_{i,\\mu\\ge1}$, and let $F\\colon\\mathbb R\\to\\mathbb R$ be smooth with $F'(x)>0$ for $x>0$. Fix a positive odd integer $n$ independently of the neuron count $N$, and let the number of patterns $M(N)$ be nondecreasing in $N$ and satisfy $M(N)\\ge n$ at every size $N$. Take a deterministic sequence of mixture coefficients $m=(m_\\mu)_{\\mu\\ge1}$ in $[-1,1]$, restricted to the first $M(N)$ coordinates at size $N$.\n\nDefine the configuration by\n$$\n\\xi_i^{(N)}(m)=\\operatorname{sign}\\!\\left(\\sum_{\\mu=1}^{M(N)}\\xi_i^\\mu F'(m_\\mu)\\mathbf 1_{\\{m_\\mu\\ne0\\}}\\right),\\qquad 1\\le i\\le N.\n$$\nGayrard conjectures that, for all such choices, $\\xi^{(N)}(m)$ is an $n$-mixed memory of type $F$ in the sense of Definition 1.1 if and only if its coefficient vector belongs to the composition-based set $\\mathcal M_{n,F}$ at every size $N$. Does this equivalence hold?",
           "title": "Gayrard’s Conjecture 1.4 on the classification of odd mixed memories in Hopfield networks",
           "value": "The conjecture asks whether the explicit composition construction exhausts the odd mixed memories defined by the almost-sure overlap conditions. Its resolution determines whether that construction can serve as a complete classification of these spurious memories."
         },
         "zh": {
-          "statement": "设 $(\\Omega,\\mathcal F,P)$ 为概率空间，$(\\xi_i^\\mu)_{i,\\mu\\ge1}$ 为一族联合独立、等概率取正负一的随机变量。设 $F\\colon\\mathbb R\\to\\mathbb R$ 为光滑函数，且对 $x>0$ 有 $F'(x)>0$。固定不依赖于神经元数 $N$ 的正奇数 $n$，模式数 $M(N)$ 随 $N$ 单调不减。取确定性的混合系数序列 $m=(m_\\mu)_{\\mu\\ge1}$，其中各项属于 $[-1,1]$，在规模 $N$ 时取前 $M(N)$ 个坐标。\n\n定义构型\n$$\n\\xi_i^{(N)}(m)=\\operatorname{sign}\\!\\left(\\sum_{\\mu=1}^{M(N)}\\xi_i^\\mu F'(m_\\mu)\\mathbf 1_{\\{m_\\mu\\ne0\\}}\\right),\\qquad 1\\le i\\le N.\n$$\nGayrard 猜想，对上述任意选择，$\\xi^{(N)}(m)$ 是定义 1.1 意义下的 $F$ 型 $n$ 混合记忆，当且仅当在每个规模 $N$ 下其系数向量都属于由有序分拆构造的集合 $\\mathcal M_{n,F}$。此等价关系是否成立？",
+          "statement": "设 $(\\Omega,\\mathcal F,P)$ 为概率空间，$(\\xi_i^\\mu)_{i,\\mu\\ge1}$ 为一族联合独立、等概率取正负一的随机变量。设 $F\\colon\\mathbb R\\to\\mathbb R$ 为光滑函数，且对 $x>0$ 有 $F'(x)>0$。固定不依赖于神经元数 $N$ 的正奇数 $n$，模式数 $M(N)$ 随 $N$ 单调不减，且在每个规模 $N$ 下均满足 $M(N)\\ge n$。取确定性的混合系数序列 $m=(m_\\mu)_{\\mu\\ge1}$，其中各项属于 $[-1,1]$，在规模 $N$ 时取前 $M(N)$ 个坐标。\n\n定义构型\n$$\n\\xi_i^{(N)}(m)=\\operatorname{sign}\\!\\left(\\sum_{\\mu=1}^{M(N)}\\xi_i^\\mu F'(m_\\mu)\\mathbf 1_{\\{m_\\mu\\ne0\\}}\\right),\\qquad 1\\le i\\le N.\n$$\nGayrard 猜想，对上述任意选择，$\\xi^{(N)}(m)$ 是定义 1.1 意义下的 $F$ 型 $n$ 混合记忆，当且仅当在每个规模 $N$ 下其系数向量都属于由有序分拆构造的集合 $\\mathcal M_{n,F}$。此等价关系是否成立？",
           "title": "Gayrard 猜想 1.4：Hopfield 网络中奇数混合记忆的分类",
           "value": "该猜想询问由有序分拆给出的显式构造能否穷尽满足几乎必然重叠极限条件的奇数混合记忆。其解答决定该构造能否完整分类这类虚假记忆。"
         }
@@ -31,11 +31,11 @@
         "locator": "§1.2.1, printed and PDF p. 6, Conjecture 1.4, immediately following Theorem 1.2 and Proposition 1.3.",
         "path": "README.md",
         "prior_credit": "Gayrard proves the sufficient direction in Theorem 1.2 on p. 6 and poses its converse in Conjecture 1.4. The frozen TrureTuring declaration result formally refutes the full equivalence, with quadratic activation $F(x)=x^2/2$, odd $n=5$, constant $M(N)=5$, and coefficients $(5/8,3/8,3/8,1/8,1/8)$. It proves the almost-sure overlap limits and the exclusion from the hierarchy, as recorded in the cited module and dossier.",
-        "revision": "2607959361e770cdcd9363653da434152674099d",
-        "sha256": "243f9c437dcfc276cf0a9b9ab5f1dae5c9aaf1ac620e8c1e49a476dfccf7cf9e"
+        "revision": "ce202b1c16df31706f0f35163d4a2a65b199d9f0",
+        "sha256": "755ad80a190c47e0fbf2193584ee35e8b45e9a9a742d17ca36819fa217f87676"
       },
       "state": "preparing",
-      "target_digest": "98c3563ede29c96f55214bcd3a565e14a3fc5c9176c60cd56def1dec5c9651ac"
+      "target_digest": "d52b3f171842a656847cd2b86ce4a5e6680b88d912aed71c75dbc4a55ccb8546"
     }
   }
 }
