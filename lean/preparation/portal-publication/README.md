@@ -41,7 +41,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
     $$
     2F'(\gamma^{(k)})>\sum_{r=k+1}^{\ell}n_r F'(\gamma^{(r)}),\qquad 1\le k<\ell.
     $$
-    For each retained composition the block vector repeats $\gamma^{(k)}$ on a block of length $n_k$, is padded by zeros after the first $n$ coordinates to length $M(N)$. Include every permutation of the resulting $M(N)$ entries and multiply each entry by $\varepsilon_\mu^a$, with $\varepsilon_\mu\in\{-1,1\}$, where $a=1$ if $F'$ is odd and $a=2$ otherwise. These are the elements of $\mathcal M_{n,F}$ at size $N$.
+    For each retained composition the block vector repeats $\gamma^{(k)}$ on the corresponding block of length $n_k$ and is padded by zeros after the first $n$ coordinates to length $M(N)$. Include every permutation of the resulting $M(N)$ entries and multiply each entry by $\varepsilon_\mu^a$, with $\varepsilon_\mu\in\{-1,1\}$, where $a=1$ if $F'$ is odd and $a=2$ otherwise. These are the elements of $\mathcal M_{n,F}$ at size $N$.
     
     The Lean target uses zero-based natural-number indexing and coherent restrictions of the deterministic coefficients to each finite pattern count. The paper describes hierarchy vectors with $n$ nonzero entries, in the regime $M(N)\ge n$.
 
@@ -49,11 +49,15 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 Authors: Véronique Gayrard
 
-Location: §1.2.1, printed and PDF p. 6, Conjecture 1.4, immediately following Theorem 1.2 and Proposition 1.3.
+Location: Section 1.2.1, printed and PDF page 6, Conjecture 1.4, following Theorem 1.2 and Proposition 1.3.
 
-Gayrard proves the sufficient direction in Theorem 1.2 on p. 6 and poses its converse in Conjecture 1.4. The frozen TrureTuring declaration result formally refutes the full equivalence, with quadratic activation $F(x)=x^2/2$, odd $n=5$, constant $M(N)=5$, and coefficients $(5/8,3/8,3/8,1/8,1/8)$. It proves the almost-sure overlap limits and the exclusion from the hierarchy, as recorded in the cited module and dossier.
+Véronique Gayrard proves the sufficient direction in Theorem 1.2 and states the equivalence in Conjecture 1.4. The Trureturing dossier gives a written counterexample to the necessary direction for quadratic activation equal to one half the square of its argument. The pattern count is always five and all five patterns are in the support. The coefficients are five eighths, three eighths twice, and one eighth twice. The strong law gives the required almost-sure overlap limits, and the largest coefficient exceeds the magnitude bound for the five-pattern hierarchy. The archived Lean theorem refutes the earlier statement with a broader domain for the pattern count.
 
-Previous manuscript commit: `2607959361e770cdcd9363653da434152674099d`
+Previous manuscript commit: `ce202b1c16df31706f0f35163d4a2a65b199d9f0`
+
+## 中文题名
+
+Gayrard 猜想 1.4：Hopfield 网络中奇数混合记忆的分类
 
 ## 中文题面
 
