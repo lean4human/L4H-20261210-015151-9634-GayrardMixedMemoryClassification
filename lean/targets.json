@@ -24,6 +24,30 @@
           "value": "该猜想询问由有序分拆给出的显式构造能否穷尽满足几乎必然重叠极限条件的奇数混合记忆。其解答决定该构造能否完整分类这类虚假记忆。"
         }
       },
+      "review": {
+        "boundary_cases": "Oddness forces a positive support size. Size zero in Lean contributes no spin constraints or limiting term. A one-block composition has no strict hierarchy comparisons. At full support the length has no padding, and ties in the local field use the sign value zero.",
+        "correspondence": {
+          "conclusion": "For every such choice the mixed-memory predicate is equivalent to coefficient membership in the corresponding hierarchy at each size. Theorem 1.2 establishes the membership-to-memory implication.",
+          "correspondence": "Zero-based natural indices reindex the two axes. Coherent finite restrictions preserve the paper's deterministic vector, and the per-index almost-sure limits retain both limits of Definition 1.1.",
+          "definitions": "The probability law and the sign formula precede the binary, support and overlap conditions. The coefficient set is given by the ordered compositions, weights, strict comparisons, padding, permutations and derivative-dependent signs of Equations 1.9 through 1.16.",
+          "hypotheses": "The sign family is measurable, jointly independent and fair. Activation is smooth with derivative positive on positive reals. Support size is fixed and positive odd, counts are nondecreasing and at least the support size, and deterministic coefficients lie in the closed unit interval centered at zero.",
+          "reviewer": "site-review-_ZXtrRDUgwsv1u0IBq7kWNiZKqDLHTUE0ct0BaWVtrw",
+          "scope": "The classification concerns overlap-defined odd mixed memories. The paper's dynamical fixed-point and local-minimum questions have separate source locations.",
+          "source_statement": "Conjecture 1.4 on page six of the pinned Gayrard preprint asks whether the odd mixed memories of Definition 1.1 are exactly those of the composition hierarchy."
+        },
+        "dependencies": "The frozen Lean source imports Mathlib and defines the probabilistic predicate and hierarchy locally. The independent source anchors are the pinned Gayrard preprint and the frozen manuscript. The Trureturing dossier is cited for its counterexample.",
+        "domains": "The law is on a probability space with countably many signs. Activation and coefficients are real. Pattern counts, neuron counts and block sizes use natural numbers, and the hierarchy at each size uses its finite coordinate set.",
+        "evidence": {
+          "audit_sha256": "73a65c79bc2bdda8d18988f5dc75786e3800865ad59df60a38587525cf29899c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1ed56c52ea7ec1dda8993cfdedc67c80f08ab6ac8f02344ecf652f2f208df652"
+        },
+        "nonvacuity": "A countable fair-sign product with quadratic activation and a constant pattern count equal to the odd support size satisfies the outer hypotheses. The written dossier uses five patterns and gives a mixed memory outside the hierarchy.",
+        "preparer": "site-publication-51c14f4ca3dfee786ccd706441d33b2f3f400f16",
+        "reviewer": "site-review-_ZXtrRDUgwsv1u0IBq7kWNiZKqDLHTUE0ct0BaWVtrw",
+        "source_sha256": "73fa68dfe4877ba2510a7373e0d04042169a9b35fbac047a9a7ba8f028f457d2",
+        "target_digest": "d52b3f171842a656847cd2b86ce4a5e6680b88d912aed71c75dbc4a55ccb8546"
+      },
       "source": {
         "authors": [
           "Véronique Gayrard"
@@ -34,7 +58,7 @@
         "revision": "51c14f4ca3dfee786ccd706441d33b2f3f400f16",
         "sha256": "73fa68dfe4877ba2510a7373e0d04042169a9b35fbac047a9a7ba8f028f457d2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d52b3f171842a656847cd2b86ce4a5e6680b88d912aed71c75dbc4a55ccb8546"
     }
   }
