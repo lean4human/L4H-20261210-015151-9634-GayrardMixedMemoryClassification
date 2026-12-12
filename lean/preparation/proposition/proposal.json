@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(\\Omega,\\mathcal F,P)$ be a probability space with a doubly indexed, jointly independent family of fair signs $(\\xi_i^\\mu)_{i,\\mu\\ge1}$, and let $F\\colon\\mathbb R\\to\\mathbb R$ be smooth with $F'(x)>0$ for $x>0$. Fix a positive odd integer $n$ independently of the neuron count $N$, and let the number of patterns $M(N)$ be nondecreasing in $N$ and satisfy $M(N)\\ge n$ at every size $N$. Take a deterministic sequence of mixture coefficients $m=(m_\\mu)_{\\mu\\ge1}$ in $[-1,1]$, restricted to the first $M(N)$ coordinates at size $N$.",
+      "id": "pattern-family",
+      "lean_fragment": "  ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (ξ : ℕ → ℕ → Ω → ℝ),\n    (∀ μ i, Measurable (ξ μ i)) →\n    iIndepFun (fun p : ℕ × ℕ => ξ p.1 p.2) P →\n    (∀ μ i, P {ω | ξ μ i ω = 1} = 1/2 ∧ P {ω | ξ μ i ω = -1} = 1/2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(\\Omega,\\mathcal F,P)$ be a probability space with a doubly indexed, jointly independent family of fair signs $(\\xi_i^\\mu)_{i,\\mu\\ge1}$, and let $F\\colon\\mathbb R\\to\\mathbb R$ be smooth with $F'(x)>0$ for $x>0$. Fix a positive odd integer $n$ independently of the neuron count $N$, and let the number of patterns $M(N)$ be nondecreasing in $N$ and satisfy $M(N)\\ge n$ at every size $N$. Take a deterministic sequence of mixture coefficients $m=(m_\\mu)_{\\mu\\ge1}$ in $[-1,1]$, restricted to the first $M(N)$ coordinates at size $N$.",
+      "id": "activation-and-range",
+      "lean_fragment": "    ∀ (F : ℝ → ℝ), ContDiff ℝ ⊤ F → (∀ x, 0 < x → 0 < deriv F x) →\n    ∀ (n : ℕ), Odd n → ∀ (M : ℕ → ℕ), Monotone M → (∀ N, n ≤ M N) →\n    ∀ (m : ℕ → ℝ), (∀ μ, -1 ≤ m μ ∧ m μ ≤ 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(\\Omega,\\mathcal F,P)$ be a probability space with a doubly indexed, jointly independent family of fair signs $(\\xi_i^\\mu)_{i,\\mu\\ge1}$, and let $F\\colon\\mathbb R\\to\\mathbb R$ be smooth with $F'(x)>0$ for $x>0$. Fix a positive odd integer $n$ independently of the neuron count $N$, and let the number of patterns $M(N)$ be nondecreasing in $N$ and satisfy $M(N)\\ge n$ at every size $N$. Take a deterministic sequence of mixture coefficients $m=(m_\\mu)_{\\mu\\ge1}$ in $[-1,1]$, restricted to the first $M(N)$ coordinates at size $N$.",
+      "id": "size-and-restrictions",
+      "lean_fragment": "    ∀ (n : ℕ), Odd n → ∀ (M : ℕ → ℕ), Monotone M → (∀ N, n ≤ M N) →\n    ∀ (m : ℕ → ℝ), (∀ μ, -1 ≤ m μ ∧ m μ ≤ 1) →\n      (GayrardMixedMemoryTarget.mixedMemory P n F M m ξ ↔\n        ∀ N, (fun μ : Fin (M N) => m μ.val) ∈ GayrardMixedMemoryTarget.coefficientSet n F (M N))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the configuration by\n$$\n\\xi_i^{(N)}(m)=\\operatorname{sign}\\!\\left(\\sum_{\\mu=1}^{M(N)}\\xi_i^\\mu F'(m_\\mu)\\mathbf 1_{\\{m_\\mu\\ne0\\}}\\right),\\qquad 1\\le i\\le N.\n$$",
+      "id": "spin-and-zero-sign",
+      "lean_fragment": "noncomputable def GayrardMixedMemoryTarget.memorySpin {Ω : Type*} (F : ℝ → ℝ) (M : ℕ → ℕ) (m : ℕ → ℝ)\n    (ξ : ℕ → ℕ → Ω → ℝ) (N i : ℕ) (ω : Ω) : ℝ :=\n  Real.sign (∑ μ ∈ Finset.range (M N), ξ μ i ω * deriv F (m μ) *\n    (if m μ ≠ 0 then 1 else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An $n$-mixed memory requires that each configuration has coordinates in $\\{-1,1\\}$ almost surely and that a fixed support $V$ of cardinality $n$ is contained among the available pattern indices at every size $N$. Among those indices, $m_\\mu\\ne0$ holds exactly for $\\mu\\in V$. For each $\\mu\\in V$, the normalized overlap satisfies",
+      "id": "binary-and-fixed-support",
+      "lean_fragment": "  (∀ N i, i < N → ∀ᵐ ω ∂P,\n    GayrardMixedMemoryTarget.memorySpin F M m ξ N i ω = -1 ∨ GayrardMixedMemoryTarget.memorySpin F M m ξ N i ω = 1) ∧\n  ∃ V : Finset ℕ, V.card = n ∧\n    (∀ N, V ⊆ Finset.range (M N) ∧\n      ∀ μ ∈ Finset.range (M N), m μ ≠ 0 ↔ μ ∈ V) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An $n$-mixed memory requires that each configuration has coordinates in $\\{-1,1\\}$ almost surely and that a fixed support $V$ of cardinality $n$ is contained among the available pattern indices at every size $N$. Among those indices, $m_\\mu\\ne0$ holds exactly for $\\mu\\in V$. For each $\\mu\\in V$, the normalized overlap satisfies\n$$\n\\lim_{N\\to\\infty}\\frac1N\\sum_{i=1}^N\\xi_i^\\mu\\xi_i^{(N)}(m)=m_\\mu\\quad\\text{almost surely}.\n$$\nFor every index $\\mu$ that is available at some size and lies outside $V$, the same limit equals zero almost surely.",
+      "id": "almost-sure-overlaps",
+      "lean_fragment": "    (∀ μ ∈ V, ∀ᵐ ω ∂P,\n      Tendsto (fun N : ℕ => (N : ℝ)⁻¹ * ∑ i ∈ Finset.range N,\n        ξ μ i ω * GayrardMixedMemoryTarget.memorySpin F M m ξ N i ω) atTop (𝓝 (m μ))) ∧\n    (∀ μ, (∃ N, μ < M N) → μ ∉ V → ∀ᵐ ω ∂P,\n      Tendsto (fun N : ℕ => (N : ℝ)⁻¹ * ∑ i ∈ Finset.range N,\n        ξ μ i ω * GayrardMixedMemoryTarget.memorySpin F M m ξ N i ω) atTop (𝓝 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To define $\\mathcal M_{n,F}$, take an ordered composition $n=n_1+\\cdots+n_\\ell$ into positive integers, with $n_k\\ge2$ even for $k<\\ell$ and $n_\\ell$ odd. Set",
+      "id": "allowable-compositions",
+      "lean_fragment": "def GayrardMixedMemoryTarget.allowable {n : ℕ} (c : Composition n) : Prop :=\n  c.blocks ≠ [] ∧ (∀ a ∈ c.blocks.dropLast, 2 ≤ a ∧ Even a) ∧\n    Odd (c.blocks.getLastD 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To define $\\mathcal M_{n,F}$, take an ordered composition $n=n_1+\\cdots+n_\\ell$ into positive integers, with $n_k\\ge2$ even for $k<\\ell$ and $n_\\ell$ odd. Set\n$$\n\\alpha^{(a)}=2^{1-a}\\binom{a-1}{\\lfloor(a-1)/2\\rfloor},\\qquad\n\\gamma^{(k)}=\\prod_{j=1}^k\\alpha^{(n_j)}.\n$$",
+      "id": "binomial-and-products",
+      "lean_fragment": "noncomputable def GayrardMixedMemoryTarget.alpha (K : ℕ) : ℝ :=\n  ((2 : ℝ) ^ (K - 1))⁻¹ * (Nat.choose (K - 1) ((K - 1) / 2) : ℝ)\n\ndef GayrardMixedMemoryTarget.allowable {n : ℕ} (c : Composition n) : Prop :=\n  c.blocks ≠ [] ∧ (∀ a ∈ c.blocks.dropLast, 2 ≤ a ∧ Even a) ∧\n    Odd (c.blocks.getLastD 0)\n\nnoncomputable def GayrardMixedMemoryTarget.gamma {n : ℕ} (c : Composition n) (k : Fin c.length) : ℝ :=\n  ((c.blocks.take (k.val + 1)).map GayrardMixedMemoryTarget.alpha).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Retain only compositions satisfying\n$$\n2F'(\\gamma^{(k)})>\\sum_{r=k+1}^{\\ell}n_r F'(\\gamma^{(r)}),\\qquad 1\\le k<\\ell.\n$$",
+      "id": "strict-hierarchy",
+      "lean_fragment": "def GayrardMixedMemoryTarget.hierarchySystem {n : ℕ} (F : ℝ → ℝ) (c : Composition n) : Prop :=\n  ∀ k : Fin c.length, k.val + 1 < c.length →\n    2 * deriv F (GayrardMixedMemoryTarget.gamma c k) >\n      ∑ r : Fin c.length, if k < r then (c.blocksFun r : ℝ) * deriv F (GayrardMixedMemoryTarget.gamma c r) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each retained composition the block vector repeats $\\gamma^{(k)}$ on the corresponding block of length $n_k$ and is padded by zeros after the first $n$ coordinates to length $M(N)$. Include every permutation of the resulting $M(N)$ entries and multiply each entry by $\\varepsilon_\\mu^a$, with $\\varepsilon_\\mu\\in\\{-1,1\\}$, where $a=1$ if $F'$ is odd and $a=2$ otherwise. These are the elements of $\\mathcal M_{n,F}$ at size $N$.",
+      "id": "padded-block-vector",
+      "lean_fragment": "noncomputable def GayrardMixedMemoryTarget.blockVector {n : ℕ} (c : Composition n) (μ : ℕ) : ℝ :=\n  if h : μ < n then GayrardMixedMemoryTarget.gamma c (c.index ⟨μ,h⟩) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each retained composition the block vector repeats $\\gamma^{(k)}$ on the corresponding block of length $n_k$ and is padded by zeros after the first $n$ coordinates to length $M(N)$. Include every permutation of the resulting $M(N)$ entries and multiply each entry by $\\varepsilon_\\mu^a$, with $\\varepsilon_\\mu\\in\\{-1,1\\}$, where $a=1$ if $F'$ is odd and $a=2$ otherwise. These are the elements of $\\mathcal M_{n,F}$ at size $N$.",
+      "id": "permutation-and-signs",
+      "lean_fragment": "noncomputable def GayrardMixedMemoryTarget.coefficientSet (n : ℕ) (F : ℝ → ℝ) (M : ℕ) : Set (Fin M → ℝ) := by\n  classical\n  exact {m | ∃ c : Composition n, GayrardMixedMemoryTarget.allowable c ∧ GayrardMixedMemoryTarget.hierarchySystem F c ∧\n    ∃ π : Equiv.Perm (Fin M), ∃ ε : Fin M → ℝ,\n      (∀ μ, ε μ = -1 ∨ ε μ = 1) ∧\n      ∀ μ, m μ = (ε μ) ^ (if ∀ x, deriv F (-x) = -deriv F x then 1 else 2) *\n        GayrardMixedMemoryTarget.blockVector c (π μ).val}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Gayrard conjectures that, for all such choices, $\\xi^{(N)}(m)$ is an $n$-mixed memory of type $F$ in the sense of Definition 1.1 if and only if its coefficient vector belongs to the composition-based set $\\mathcal M_{n,F}$ at every size $N$. Does this equivalence hold?",
+      "id": "full-classification",
+      "lean_fragment": "      (GayrardMixedMemoryTarget.mixedMemory P n F M m ξ ↔\n        ∀ N, (fun μ : Fin (M N) => m μ.val) ∈ GayrardMixedMemoryTarget.coefficientSet n F (M N))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-51c14f4ca3dfee786ccd706441d33b2f3f400f16",
+  "reading": {
+    "en": {
+      "contribution": "The target records the universal equivalence with one fixed positive odd support size, coherent finite coefficient restrictions and enough available patterns at each size. It includes both directions and uses the original derivative-dependent hierarchy.",
+      "credit": "Véronique Gayrard states Conjecture 1.4 and proves sufficiency in Theorem 1.2. The Trureturing dossier gives a written counterexample to necessity for the activation equal to half the square and five patterns at every size, with coefficients five eighths, three eighths twice and one eighth twice. The archived Lean declaration has the earlier pattern-count scope.",
+      "motivation": "The composition hierarchy gives explicit odd mixed memories in Hopfield networks. Gayrard asks whether it covers every memory that satisfies the almost-sure overlap conditions.",
+      "statement": "Let $(\\Omega,\\mathcal F,P)$ be a probability space with a doubly indexed, jointly independent family of fair signs $(\\xi_i^\\mu)_{i,\\mu\\ge1}$, and let $F\\colon\\mathbb R\\to\\mathbb R$ be smooth with $F'(x)>0$ for $x>0$. Fix a positive odd integer $n$ independently of the neuron count $N$, and let the number of patterns $M(N)$ be nondecreasing in $N$ and satisfy $M(N)\\ge n$ at every size $N$. Take a deterministic sequence of mixture coefficients $m=(m_\\mu)_{\\mu\\ge1}$ in $[-1,1]$, restricted to the first $M(N)$ coordinates at size $N$.\n\nDefine the configuration by\n$$\n\\xi_i^{(N)}(m)=\\operatorname{sign}\\!\\left(\\sum_{\\mu=1}^{M(N)}\\xi_i^\\mu F'(m_\\mu)\\mathbf 1_{\\{m_\\mu\\ne0\\}}\\right),\\qquad 1\\le i\\le N.\n$$\nGayrard conjectures that, for all such choices, $\\xi^{(N)}(m)$ is an $n$-mixed memory of type $F$ in the sense of Definition 1.1 if and only if its coefficient vector belongs to the composition-based set $\\mathcal M_{n,F}$ at every size $N$. Does this equivalence hold?",
+      "title": "Gayrard’s Conjecture 1.4 on the classification of odd mixed memories in Hopfield networks"
+    },
+    "zh": {
+      "contribution": "目标记录原文的双向分类，固定正奇数支撑规模，以同一系数序列给出各规模的有限限制，要求各规模均有足够的模式，并保留由激活函数导数决定的层级条件。",
+      "credit": "Véronique Gayrard 在猜想 1.4 提出等价关系，并在定理 1.2 证明充分方向。Trureturing 档案给出必要方向的书面反例，激活函数为自变量平方的一半，模式数恒为五，系数为八分之五、两个八分之三和两个八分之一。存档中的 Lean 声明采用早版的模式数范围。",
+      "motivation": "有序分拆给出了 Hopfield 网络中奇数混合记忆的显式构造。Véronique Gayrard 问这一构造是否穷尽满足几乎必然重叠极限条件的混合记忆。",
+      "statement": "设 $(\\Omega,\\mathcal F,P)$ 为概率空间，$(\\xi_i^\\mu)_{i,\\mu\\ge1}$ 为一族联合独立、等概率取正负一的随机变量。设 $F\\colon\\mathbb R\\to\\mathbb R$ 为光滑函数，且对 $x>0$ 有 $F'(x)>0$。固定不依赖于神经元数 $N$ 的正奇数 $n$，模式数 $M(N)$ 随 $N$ 单调不减，且在每个规模 $N$ 下均满足 $M(N)\\ge n$。取确定性的混合系数序列 $m=(m_\\mu)_{\\mu\\ge1}$，其中各项属于 $[-1,1]$，在规模 $N$ 时取前 $M(N)$ 个坐标。\n\n定义构型\n$$\n\\xi_i^{(N)}(m)=\\operatorname{sign}\\!\\left(\\sum_{\\mu=1}^{M(N)}\\xi_i^\\mu F'(m_\\mu)\\mathbf 1_{\\{m_\\mu\\ne0\\}}\\right),\\qquad 1\\le i\\le N.\n$$\nGayrard 猜想，对上述任意选择，$\\xi^{(N)}(m)$ 是定义 1.1 意义下的 $F$ 型 $n$ 混合记忆，当且仅当在每个规模 $N$ 下其系数向量都属于由有序分拆构造的集合 $\\mathcal M_{n,F}$。此等价关系是否成立？",
+      "title": "Gayrard 猜想 1.4：Hopfield 网络中奇数混合记忆的分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015151-9634-GayrardMixedMemoryClassification",
+  "review_scope": {
+    "boundary_cases": "Oddness forces a positive support size. Size zero in Lean contributes no spin constraints or limiting term. A one-block composition has no strict hierarchy comparisons. At full support the length has no padding, and ties in the local field use the sign value zero.",
+    "correspondence": {
+      "conclusion": "For every such choice the mixed-memory predicate is equivalent to coefficient membership in the corresponding hierarchy at each size. Theorem 1.2 establishes the membership-to-memory implication.",
+      "correspondence": "Zero-based natural indices reindex the two axes. Coherent finite restrictions preserve the paper's deterministic vector, and the per-index almost-sure limits retain both limits of Definition 1.1.",
+      "definitions": "The probability law and the sign formula precede the binary, support and overlap conditions. The coefficient set is given by the ordered compositions, weights, strict comparisons, padding, permutations and derivative-dependent signs of Equations 1.9 through 1.16.",
+      "hypotheses": "The sign family is measurable, jointly independent and fair. Activation is smooth with derivative positive on positive reals. Support size is fixed and positive odd, counts are nondecreasing and at least the support size, and deterministic coefficients lie in the closed unit interval centered at zero.",
+      "reviewer": "site-review-_ZXtrRDUgwsv1u0IBq7kWNiZKqDLHTUE0ct0BaWVtrw",
+      "scope": "The classification concerns overlap-defined odd mixed memories. The paper's dynamical fixed-point and local-minimum questions have separate source locations.",
+      "source_statement": "Conjecture 1.4 on page six of the pinned Gayrard preprint asks whether the odd mixed memories of Definition 1.1 are exactly those of the composition hierarchy."
+    },
+    "dependencies": "The frozen Lean source imports Mathlib and defines the probabilistic predicate and hierarchy locally. The independent source anchors are the pinned Gayrard preprint and the frozen manuscript. The Trureturing dossier is cited for its counterexample.",
+    "domains": "The law is on a probability space with countably many signs. Activation and coefficients are real. Pattern counts, neuron counts and block sizes use natural numbers, and the hierarchy at each size uses its finite coordinate set.",
+    "nonvacuity": "A countable fair-sign product with quadratic activation and a constant pattern count equal to the odd support size satisfies the outer hypotheses. The written dossier uses five patterns and gives a mixed memory outside the hierarchy.",
+    "preparer": "site-publication-51c14f4ca3dfee786ccd706441d33b2f3f400f16",
+    "reviewer": "site-review-_ZXtrRDUgwsv1u0IBq7kWNiZKqDLHTUE0ct0BaWVtrw",
+    "source_sha256": "73fa68dfe4877ba2510a7373e0d04042169a9b35fbac047a9a7ba8f028f457d2",
+    "target_digest": "d52b3f171842a656847cd2b86ce4a5e6680b88d912aed71c75dbc4a55ccb8546"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Véronique Gayrard"
+    ],
+    "locator": "Section 1.2.1, printed and PDF page 6, Conjecture 1.4, following Theorem 1.2 and Proposition 1.3.",
+    "path": "README.md",
+    "prior_credit": "Véronique Gayrard proves the sufficient direction in Theorem 1.2 and states the equivalence in Conjecture 1.4. The Trureturing dossier gives a written counterexample to the necessary direction for quadratic activation equal to one half the square of its argument. The pattern count is always five and all five patterns are in the support. The coefficients are five eighths, three eighths twice, and one eighth twice. The strong law gives the required almost-sure overlap limits, and the largest coefficient exceeds the magnitude bound for the five-pattern hierarchy. The archived Lean theorem refutes the earlier statement with a broader domain for the pattern count.",
+    "revision": "51c14f4ca3dfee786ccd706441d33b2f3f400f16",
+    "sha256": "73fa68dfe4877ba2510a7373e0d04042169a9b35fbac047a9a7ba8f028f457d2"
+  },
+  "source_digest": "73fa68dfe4877ba2510a7373e0d04042169a9b35fbac047a9a7ba8f028f457d2",
+  "sources": {
+    "README.md": {
+      "sha256": "73fa68dfe4877ba2510a7373e0d04042169a9b35fbac047a9a7ba8f028f457d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- Definitions adapted from TrureTuring revision 127a4c4469f9961df7d842b65d95551a569210a7.\n   The probability and coefficient conditions follow Gayrard's Conjecture 1.4. -/\nopen MeasureTheory ProbabilityTheory Filter\nopen scoped ENNReal Topology\n\nnoncomputable def GayrardMixedMemoryTarget.alpha (K : ℕ) : ℝ :=\n  ((2 : ℝ) ^ (K - 1))⁻¹ * (Nat.choose (K - 1) ((K - 1) / 2) : ℝ)\n\ndef GayrardMixedMemoryTarget.allowable {n : ℕ} (c : Composition n) : Prop :=\n  c.blocks ≠ [] ∧ (∀ a ∈ c.blocks.dropLast, 2 ≤ a ∧ Even a) ∧\n    Odd (c.blocks.getLastD 0)\n\nnoncomputable def GayrardMixedMemoryTarget.gamma {n : ℕ} (c : Composition n) (k : Fin c.length) : ℝ :=\n  ((c.blocks.take (k.val + 1)).map GayrardMixedMemoryTarget.alpha).prod\n\ndef GayrardMixedMemoryTarget.hierarchySystem {n : ℕ} (F : ℝ → ℝ) (c : Composition n) : Prop :=\n  ∀ k : Fin c.length, k.val + 1 < c.length →\n    2 * deriv F (GayrardMixedMemoryTarget.gamma c k) >\n      ∑ r : Fin c.length, if k < r then (c.blocksFun r : ℝ) * deriv F (GayrardMixedMemoryTarget.gamma c r) else 0\n\nnoncomputable def GayrardMixedMemoryTarget.blockVector {n : ℕ} (c : Composition n) (μ : ℕ) : ℝ :=\n  if h : μ < n then GayrardMixedMemoryTarget.gamma c (c.index ⟨μ,h⟩) else 0\n\nnoncomputable def GayrardMixedMemoryTarget.coefficientSet (n : ℕ) (F : ℝ → ℝ) (M : ℕ) : Set (Fin M → ℝ) := by\n  classical\n  exact {m | ∃ c : Composition n, GayrardMixedMemoryTarget.allowable c ∧ GayrardMixedMemoryTarget.hierarchySystem F c ∧\n    ∃ π : Equiv.Perm (Fin M), ∃ ε : Fin M → ℝ,\n      (∀ μ, ε μ = -1 ∨ ε μ = 1) ∧\n      ∀ μ, m μ = (ε μ) ^ (if ∀ x, deriv F (-x) = -deriv F x then 1 else 2) *\n        GayrardMixedMemoryTarget.blockVector c (π μ).val}\n\nnoncomputable def GayrardMixedMemoryTarget.memorySpin {Ω : Type*} (F : ℝ → ℝ) (M : ℕ → ℕ) (m : ℕ → ℝ)\n    (ξ : ℕ → ℕ → Ω → ℝ) (N i : ℕ) (ω : Ω) : ℝ :=\n  Real.sign (∑ μ ∈ Finset.range (M N), ξ μ i ω * deriv F (m μ) *\n    (if m μ ≠ 0 then 1 else 0))\n\ndef GayrardMixedMemoryTarget.mixedMemory {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)\n    (n : ℕ) (F : ℝ → ℝ) (M : ℕ → ℕ) (m : ℕ → ℝ) (ξ : ℕ → ℕ → Ω → ℝ) : Prop :=\n  (∀ N i, i < N → ∀ᵐ ω ∂P,\n    GayrardMixedMemoryTarget.memorySpin F M m ξ N i ω = -1 ∨ GayrardMixedMemoryTarget.memorySpin F M m ξ N i ω = 1) ∧\n  ∃ V : Finset ℕ, V.card = n ∧\n    (∀ N, V ⊆ Finset.range (M N) ∧\n      ∀ μ ∈ Finset.range (M N), m μ ≠ 0 ↔ μ ∈ V) ∧\n    (∀ μ ∈ V, ∀ᵐ ω ∂P,\n      Tendsto (fun N : ℕ => (N : ℝ)⁻¹ * ∑ i ∈ Finset.range N,\n        ξ μ i ω * GayrardMixedMemoryTarget.memorySpin F M m ξ N i ω) atTop (𝓝 (m μ))) ∧\n    (∀ μ, (∃ N, μ < M N) → μ ∉ V → ∀ᵐ ω ∂P,\n      Tendsto (fun N : ℕ => (N : ℝ)⁻¹ * ∑ i ∈ Finset.range N,\n        ξ μ i ω * GayrardMixedMemoryTarget.memorySpin F M m ξ N i ω) atTop (𝓝 0))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (ξ : ℕ → ℕ → Ω → ℝ),\n    (∀ μ i, Measurable (ξ μ i)) →\n    iIndepFun (fun p : ℕ × ℕ => ξ p.1 p.2) P →\n    (∀ μ i, P {ω | ξ μ i ω = 1} = 1/2 ∧ P {ω | ξ μ i ω = -1} = 1/2) →\n    ∀ (F : ℝ → ℝ), ContDiff ℝ ⊤ F → (∀ x, 0 < x → 0 < deriv F x) →\n    ∀ (n : ℕ), Odd n → ∀ (M : ℕ → ℕ), Monotone M → (∀ N, n ≤ M N) →\n    ∀ (m : ℕ → ℝ), (∀ μ, -1 ≤ m μ ∧ m μ ≤ 1) →\n      (GayrardMixedMemoryTarget.mixedMemory P n F M m ξ ↔\n        ∀ N, (fun μ : Fin (M N) => m μ.val) ∈ GayrardMixedMemoryTarget.coefficientSet n F (M N))\n",
+    "state": "preparing",
+    "target_digest": "d52b3f171842a656847cd2b86ce4a5e6680b88d912aed71c75dbc4a55ccb8546"
+  },
+  "target_id": "proposition"
+}
